@@ -1,26 +1,10 @@
-import { Component, signal } from '@angular/core';
-import { Conference } from '../../models/conference';
-import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';
+import { Injectable, signal } from '@angular/core';
+import { Conference } from '../models/conference';
 
-@Component({
-  selector: 'app-conference-list',
-  imports: [CommonModule,FormsModule],
-  templateUrl: './conference-list.html',
-  styleUrl: './conference-list.css',
+@Injectable({
+  providedIn: 'root',
 })
-export class ConferenceList {
-  x=signal(1);
-  constructor() {
-    this.x.set(2);
-    console.log(this.x());
-  }
-  searchTerm: string = '';
-
-  title:string = 'Liste des conférences';
-  //favoritelist: Conference[] = [];
-  favoritelist = signal<Conference[]>([]);
-
+export class ConfServices {
   confList =signal<Conference[]>( [
 
     {
@@ -124,16 +108,10 @@ export class ConferenceList {
     },
 
   ])
-  addToFavorites(conf: Conference) {
-    if(this.favoritelist().includes(conf)) {
-      return alert('Cette conférence est déjà dans vos favoris.');
-      
-    }else {
-    this.favoritelist().push(conf);
+  getList() {
+    return this.confList();
   }
-}
-search() {
- return  this.confList().filter(conf => conf.titre.toLowerCase().includes(this.searchTerm.toLowerCase()));
-}
-
+  getConfById(id: number) {
+    return this.confList().find((conf) => conf.id === id);
+  } 
 }
